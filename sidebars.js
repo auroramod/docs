@@ -58,8 +58,8 @@ const sidebars = {
     },
     {
       type: 'category',
-      label: '🛠 Support',
-      collapsible: false,
+      label: '🛠 Support & Issues',
+      collapsible: true,
       items: [
         'troubleshoot',
         'errors',
@@ -73,16 +73,31 @@ const sidebars = {
     },
     {
       type: 'category',
-      label: '➕ Custom Maps & Mods',
-      collapsible: false,
+      label: '🔼 Mods & Custom Maps',
+      collapsible: true,
       items: [
         'loading-mods',
-        'loading-usermaps'
+        'loading-usermaps',
+        'map-arena-files'
       ]
     },
     {
       type: 'category',
-      label: '💻 Scripting',
+      label: '⚡ Zonetool',
+      collapsible: false,
+      items: [
+        'x64-zt',
+        'map-porting-iw5',
+        'map-porting-s1',
+        'iw7-to-iw8-weapon',
+        'h1-to-s2-weapon',
+        'iw8-backport',
+        'zonetool-extra'
+      ]
+    },
+    {
+      type: 'category',
+      label: '💻 Scripting (GSC & LUI)',
       collapsible: true,
       items: [
         'gsc-scripting',
@@ -94,21 +109,7 @@ const sidebars = {
     },
     {
       type: 'category',
-      label: '👾 Zonetool',
-      collapsible: true,
-      items: [
-        'x64-zt',
-        'map-porting-iw5',
-        'map-porting-s1',
-        'iw7-to-iw8-weapon',
-        'h1-to-s2-weapon',
-        'zonetool-extra',
-        'map-arena-files'
-      ]
-    },
-    {
-      type: 'category',
-      label: '💣 Extra',
+      label: '💣 Extras',
       collapsible: true,
       items: [
         'antialiasing',

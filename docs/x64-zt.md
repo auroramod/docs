@@ -411,6 +411,7 @@ The full table is in [Supported games](#supported-games). Notes on specific conv
 - `IW7 → H1` converts images, materials and models only.
 - `IW7 → IW8` is experimental. Attachments and muzzle effects are not converted yet. See [Weapon Porting (IW7 → IW8)](iw7-to-iw8-weapon).
 - `IW8 → IW7` is experimental for backporting *([read issue #317](https://github.com/auroramod/x64-zt/issues/317))*. It converts world geometry, collision, static models, models, materials, images and the vision file. Some materials, models and effects are still dropped. Add `-lambert` to use the stock IW7 lambert techsets instead of the PBR techsets.
+- `IW8 1.64+ → IW8 1.20` is a backport that is experimental. See [Backport IW8 1.64+ to 1.20](iw8-backport).
 - `S4 → IW8` is partial. S4 (Vanguard) can also dump and build its own zones.
 - T9 (Black Ops Cold War) support is experimental. `T9 → T9` and `T9 → IW8` give broken or incorrect outputs.
 
