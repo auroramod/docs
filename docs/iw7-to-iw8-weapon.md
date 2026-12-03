@@ -1,3 +1,7 @@
+---
+sidebar_label: "Weapon Porting (IW7 -> IW8)"
+---
+
 # Weapon Porting (IW7 -> IW8)
 
 :::warning

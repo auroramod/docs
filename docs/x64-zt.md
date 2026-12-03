@@ -1,3 +1,7 @@
+---
+sidebar_label: "Get started"
+---
+
 # x64-zt
 
 :::warning
@@ -8,43 +12,54 @@ x64-zt is still in development, and some parts of the modding process are not do
 
 x64-zt is a standalone command-line tool that reads and writes "Fast File" zones for the next-generation Call of Duty games. x64-zt supports dumping (unlinking), building (linking), and conversions of assets to other games.
 
-[Download the x64-zt 2 pre-release from GitHub](https://github.com/auroramod/x64-zt/releases/tag/develop-latest).
+You can [download the x64-zt pre-release from GitHub](https://github.com/auroramod/x64-zt/releases/tag/develop-latest), which is what the following documentation is based on.
 
 ### Supported games
 
-Each game has a codename for the studio and its game number. For example, Ghosts is **Iw6**, Infinity Ward's 6th game. **S1** (Sledgehammer's 1st game Advanced Warfare) and **H1** (Halfmoon's 1st game Modern Warfare Remastered) are the first games of their teams. Use the codename everywhere x64-zt asks for a game.
-
-Rows are the source game (the game you dump). Columns are the target game to use with `--target`.
+Each game has a codename for the studio and its game number. For example, Ghosts is **Iw6**, Infinity Ward's 6th game. **S1** (Sledgehammer's 1st game Advanced Warfare) and **H1** (Halfmoon's 1st game Modern Warfare Remastered) are the first games of their teams. Use the codename everywhere x64-zt asks for a game. (like `-game` or `--target`)
 
 :::warning
 The new x64-zt 2 has `IW3`, `IW4`, & `IW5` included. Joelrau/zonetool is no longer needed to port old generation Call of Duty games. Conversions like `H1` -> `S1` that used to work as experiments has been removed.
 :::
 
-| From ↓ / To → | IW6 | S1 | H1 | H2 | S2 | IW7 | IW8 | T9 | S4 |
-| --- | :-: | :-: | :-: | :-: | :-: | :-: | :-: | :-: | :-: |
-| **IW3** (Call of Duty 4) | 🚧 | 🚧 | 🚧 | 🚧 | 🚧 | ✅ | ❔ | ❌ | ❌ |
-| **IW4** (Modern Warfare 2) | 🚧 | 🚧 | 🚧 | 🚧 | 🚧 | 🚧 | ❔ | ❌ | ❌ |
-| **IW5** (Modern Warfare 3) | 🚧 | 🚧 | 🚧 | 🚧 | 🚧 | ⚠️ | ❔ | ❌ | ❌ |
-| **IW6** (Ghosts) | ✅ | ❌ | ✅ | ❔ | ❔ | ❌ | ❌ | ❌ | ❌ |
-| **S1** (Advanced Warfare) | ❌ | ✅ | ✅ | ✅ | ⚠️ | ❌ | ❌ | ❌ | ❌ |
-| **H1** (Modern Warfare Remastered) | ❌ | ❌ | ✅ | ✅ | ⚠️ | ⚠️ | ❌ | ❌ | ❌ |
-| **H2** (Modern Warfare 2 Campaign Remastered) | ❌ | ❌ | ✅ | ✅ | ❔ | ❌ | ❌ | ❌ | ❌ |
-| **S2** (WWII) | ❌ | ❌ | ⚠️ | ❔ | ✅ | ❌ | ❌ | ❌ | ❌ |
-| **IW7** (Infinite Warfare) | ❌ | ❌ | ⚠️ | ❌ | ❌ | ✅ | ⚠️ | ❌ | ❌ |
-| **IW8** (Modern Warfare 2019) | ❌ | ❌ | ❌ | ❌ | ❌ | ⚠️ | ✅ | ❌ | ❌ |
-| **T9** (Black Ops Cold War) | ❌ | ❌ | ❌ | ❌ | ❌ | ❌ | 🧪 | 🧪 | ❌ |
-| **S4** (Vanguard) | ❌ | ❌ | ❌ | ❌ | ❌ | ❌ | ⚠️ | ❌ | ✅ |
+#### Standalone modding support
 
-| | Status | Meaning |
-| :-: | --- | --- |
-| ✅ | **Supported** | Works for the assets of this game pair |
-| ⚠️ | **Partial** | Unfinished (some assets may work, like weapons) |
-| 🧪 | **Experimental** | Broken or incorrect outputs |
-| ❔ | **Possible** | Can be done with a chain of conversions (like `IW5 → IW7 → IW8`) |
-| 🚧 | **Planned** | x86 games from Joelrau/zonetool for dumping only |
-| ❌ | **Not supported** | No conversion |
+<details>
+<summary>What each game can dump and build, without conversion</summary>
 
-IW3 and IW5 are for dumping only. x64-zt cannot build zones for them. T9 is experimental.
+| Game | Dump | Build | Maps | Weapons |
+| --- | :-: | :-: | :-: | :-: |
+| **IW3** | ✅ | ❌ | ❌ | ❌ |
+| **IW5** | ✅ | ❌ | ❌ | ❌ |
+| **IW6** | ✅ | ✅ | ✅ | ✅ |
+| **S1** | ✅ | ✅ | ✅ | ✅ |
+| **H1** | ✅ | ✅ | ✅ | ✅ |
+| **H2** | ✅ | ✅ | ✅ | ✅ |
+| **S2** | ✅ | ✅ | ✅ | ✅ |
+| **IW7** | ✅ | ✅ | ✅ | ✅ |
+| **IW8** | ✅ | ✅ | ✅ | ✅ |
+| **IW9** | ✅ | ⚠️ | ⚠️ | ⚠️ |
+| **JUP** | ✅ | 🧪 | 🧪 | 🧪 |
+| **T9** | 🧪 | ❌ | ❌ | ❌ |
+| **S4** | ✅ | ✅ | ✅ | ⚠️ |
+
+✅ works, ⚠️ partial, 🧪 experimental, ❌ no support. IW3 and IW5 are for dumping only. x64-zt cannot build zones for them.
+
+</details>
+
+#### Conversion map
+
+Each arrow is one `--target` port. Ports chain: port an IW7 map to IW8, build it, then port the IW8 zone to IW9. S1 → S2 works because S1 → H1 and H1 → S2 both work well. S1 → H2 is S1 → H1 → H2, a well studied pipeline with no known errors. Other chains can lose data that the source engine has.
+
+![Main conversion line: IW3 and IW5 to IW7, IW7 to IW8 to IW9 to JUP, plus the S4, T9 and IW8 1.20.4 backport branches](/img/conversion/conversion-main.svg)
+
+![Remastered conversions: IW6 and S1 to H1, H1 to H2, S2 and IW7](/img/conversion/conversion-remastered.svg)
+
+| Arrow | Status |
+| :-: | --- |
+| 🟩 | Supported |
+| 🟨 | Partial |
+| 🟥 | Experimental (dotted) |
 
 See [Game conversion support](#game-conversion-support) for notes on each conversion.
 
@@ -313,7 +328,7 @@ Options change how x64-zt runs. Put them on the `zonetool.exe` command line, **b
 
 | Option | Use | Effect |
 | --- | --- | --- |
-| `-game <name>` | All | Selects the game: `iw3`, `iw5`, `iw6`, `s1`, `h1`, `h2`, `s2`, `iw7`, `iw8`, `t9` or `s4` |
+| `-game <name>` | All | Selects the game: `iw3`, `iw5`, `iw6`, `s1`, `h1`, `h2`, `s2`, `iw7`, `iw8`, `iw9`, `jup`, `t9` or `s4` |
 | `-path <folder>` | All | Selects the game folder, the folder that holds `zone/` |
 | `-target_path <folder>` | All | Selects the game folder of the `--target` game |
 | `-no_cache` | All | Ignores the build cache and writes every file again |
@@ -349,6 +364,8 @@ If you do not give `-game`, x64-zt selects the game in this order:
 | `s2_mp64_ship.exe` | `s2` |
 | `iw7_ship.exe` | `iw7` |
 | `game_dx12_ship_replay.exe`, `ModernWarfare.exe` | `iw8` |
+| `cod.exe` | `iw9` |
+| `cod23-cod.exe` | `jup` |
 | `BlackOpsColdWar.exe` | `t9` |
 | `Vanguard.exe` | `s4` |
 
@@ -402,16 +419,16 @@ When you run x64-zt from another folder, `dump/`, `zonetool/` and `zone_source/`
 The full table is in [Supported games](#supported-games). Notes on specific conversions:
 
 - The pipeline is built to do `IW3 → IW4 → IW5` or `IW4 → IW5`, as IW5 is an extremely studied source game that is proven to work *(but we plan to make this better in the future)*. `IW3 → IW7` uses this chain. `IW5 → IW7` is partial. `IW4 → IW7` is not offered on its own yet.
-- `IW3/IW4/IW5 → IW8` is possible by converting to IW7 first, then `IW7 → IW8`.
+- `IW3/IW4/IW5 → IW8` is possible as a chain by converting to IW7 first, then `IW7 → IW8`.
 - `IW3/IW4/IW5 → IW6/S1/H1/H2/S2` are not reimplemented in x64-zt yet. Until then, use the [old-gen map porting guide](map-porting-iw5).
-- H1 is the hub. `S1 → H2` converts through H1, and `S1 → S2` is possible by doing `S1 → H1`, and then `H1 → S2`. A build of x64-zt needs H1 for these.
+- H1 is the hub. `S1 → H2` and `S1 → S2` convert through H1 (`S1 → H1`, then `H1 → H2` or `H1 → S2`). These pairs are well studied, but a chain can lose data that the source engine has. A build of x64-zt needs H1 for these.
 - `IW6 → H1` and `H1 → S2` convert techsets and shaders natively.
-- `H1 → S2` and `S1 → S2` are experimental, but work way better as of **November 15th, 2026**.
 - `H1 → S1` is left out due to backporting issues, and may be added again in the future. The legacy code on `main` contains it.
 - `IW7 → H1` converts images, materials and models only.
 - `IW7 → IW8` is experimental. Attachments and muzzle effects are not converted yet. See [Weapon Porting (IW7 → IW8)](iw7-to-iw8-weapon).
 - `IW8 → IW7` is experimental for backporting *([read issue #317](https://github.com/auroramod/x64-zt/issues/317))*. It converts world geometry, collision, static models, models, materials, images and the vision file. Some materials, models and effects are still dropped. Add `-lambert` to use the stock IW7 lambert techsets instead of the PBR techsets.
-- `IW8 1.64+ → IW8 1.20` is a backport that is experimental. See [Backport IW8 1.64+ to 1.20](iw8-backport).
+- `IW8 → IW9` is partial, and `IW9 → JUP` is experimental. `IW7 → IW9`, `IW7 → JUP` and `IW8 → JUP` run as chains through the games in between.
+- `IW8 1.64+ → IW8 1.20` is a backport to the 1.20.4 developer build. It works well on maps, but it is experimental. See [Backport IW8 1.64+ to 1.20](iw8-backport).
 - `S4 → IW8` is partial. S4 (Vanguard) can also dump and build its own zones.
 - T9 (Black Ops Cold War) support is experimental. `T9 → T9` and `T9 → IW8` give broken or incorrect outputs.
 

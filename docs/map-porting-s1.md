@@ -1,10 +1,16 @@
-# Map Porting (between IW6, IW7, S1, S2, H1, H2)
+---
+sidebar_label: "Map Porting (H1, IW6, S1, S2, H2, IW7)"
+---
+
+# Map Porting (H1, IW6, S1, S2, H2, IW7)
 
 :::tip
 Doing a quick read of the [Zonetool Basics](x64-zt) will explain **many things** that are talked about on this guide. We recommend checking the [x64-zt commands](x64-zt#commands) and to check whether [you can port from your desired game to the new one](x64-zt#game-conversion-support).
 :::
 
 To port maps between the next-generation games, use [x64-zt](https://github.com/auroramod/x64-zt). You can [download it here](https://github.com/auroramod/x64-zt/releases/tag/develop-latest).
+
+This guide uses H1 (Modern Warfare Remastered) as the target, and the steps are the same for the other pairs in the [conversion map](x64-zt#conversion-map). IW7 maps can also go forward as a chain, `IW7 -> IW8 -> IW9`: port the map to IW8, build it, then port the IW8 zone to IW9. These IW7 and IW8 conversions are partial, so check the [conversion notes](x64-zt#game-conversion-support) first.
 
 First, find the zone of the map you want to port. Look in the source game's `zone/` folder for the map name. This guide ports **Greenband** from AW (S1) to MWR (H1). Its zone is `mp_greenband`.
 

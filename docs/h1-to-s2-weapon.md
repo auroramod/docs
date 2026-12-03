@@ -1,3 +1,7 @@
+---
+sidebar_label: "Weapon Porting (H1 -> S2)"
+---
+
 # Weapon Porting (H1 -> S2)
 
 :::warning
