@@ -446,6 +446,8 @@ You can make your own with `listzone --all`, or download one:
 - [Infinite Warfare (IW7)](/assets/listing/iw7_asset_listing.zip)
 - [Modern Warfare 2019 (IW8 1.20)](/assets/listing/iw8_asset_listing.zip)
 - [Modern Warfare 2019 (IW8 1.67)](/assets/listing/iw8_167_asset_listing.zip)
+- [Modern Warfare II (IW9 1.25 S6)](/assets/listing/iw9_asset_listing.zip)
+- [Modern Warfare III (JUP S6)](/assets/listing/jup_asset_listing.zip)
 - [Vanguard (S4 1.14)](/assets/listing/s4_asset_listing.zip)
 
 Extract the `.zip` with a tool like 7-Zip or WinRAR. To search all of the files at once, open the folder in [VSCode](https://code.visualstudio.com/) and use **Find in Files** (`Ctrl+Shift+F`).
