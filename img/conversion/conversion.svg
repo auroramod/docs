@@ -1,0 +1,84 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1380" height="520" viewBox="0 0 1380 520" font-family="-apple-system, 'Segoe UI', Helvetica, Arial, sans-serif">
+	<defs>
+		<marker id="end-green" viewBox="0 0 10 10" refX="10" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#3fb950"/></marker>
+		<marker id="end-yellow" viewBox="0 0 10 10" refX="10" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#d29922"/></marker>
+		<marker id="end-red" viewBox="0 0 10 10" refX="10" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#f85149"/></marker>
+		<style>
+			.node rect { fill: #161b22; stroke: #30363d; stroke-width: 1.5; }
+			.node .code { fill: #e6edf3; font-size: 15px; font-weight: 600; text-anchor: middle; }
+			.node .name { fill: #8b949e; font-size: 12px; text-anchor: middle; }
+			.edge { fill: none; stroke-width: 2.5; stroke-linejoin: round; }
+			.green { stroke: #3fb950; }
+			.yellow { stroke: #d29922; }
+			.red { stroke: #f85149; stroke-dasharray: 6 5; }
+			.label { fill: #8b949e; font-size: 12px; }
+		</style>
+		<g id="native">
+			<circle r="9" fill="#0d1117" stroke="#58a6ff" stroke-width="1.5"/>
+			<path d="M0-6L1.41-1.94L5.71-1.85L2.28 0.74L3.53 4.85L0 2.4L-3.53 4.85L-2.28 0.74L-5.71-1.85L-1.41-1.94Z" fill="#58a6ff"/>
+		</g>
+	</defs>
+
+	<rect width="1380" height="520" rx="12" fill="#0d1117"/>
+
+	<!-- x86 games and their shared ports to IW6, H1 and IW7 -->
+	<rect x="140" y="16" width="520" height="104" rx="10" fill="none" stroke="#30363d" stroke-dasharray="4 4"/>
+	<text x="400" y="36" class="label" text-anchor="middle">x86 games for dumping</text>
+	<g class="node"><rect x="160" y="48" width="150" height="56" rx="6"/><text x="235" y="72" class="code">IW3</text><text x="235" y="92" class="name">Call of Duty 4</text></g>
+	<g class="node"><rect x="325" y="48" width="150" height="56" rx="6"/><text x="400" y="72" class="code">IW4</text><text x="400" y="92" class="name">Modern Warfare 2</text></g>
+	<g class="node"><rect x="490" y="48" width="150" height="56" rx="6"/><text x="565" y="72" class="code">IW5</text><text x="565" y="92" class="name">Modern Warfare 3</text></g>
+	<path class="edge yellow" d="M400 170H620V253" marker-end="url(#end-yellow)"/>
+	<path class="edge green" d="M400 120V253" marker-end="url(#end-green)"/>
+	<path class="edge green" d="M400 170H170V253" marker-end="url(#end-green)"/>
+
+	<!-- H1 family -->
+	<g class="node"><rect x="95" y="253" width="150" height="56" rx="6"/><text x="170" y="277" class="code">IW6</text><text x="170" y="297" class="name">Ghosts</text></g>
+	<g class="node"><rect x="95" y="353" width="150" height="56" rx="6"/><text x="170" y="377" class="code">S1</text><text x="170" y="397" class="name">Advanced Warfare</text></g>
+	<g class="node"><rect x="325" y="253" width="150" height="56" rx="6"/><text x="400" y="277" class="code">H1</text><text x="400" y="297" class="name">MW Remastered</text></g>
+	<g class="node"><rect x="265" y="413" width="130" height="56" rx="6"/><text x="330" y="437" class="code">H2</text><text x="330" y="457" class="name">MW2 Remastered</text></g>
+	<g class="node"><rect x="405" y="413" width="130" height="56" rx="6"/><text x="470" y="437" class="code">S2</text><text x="470" y="457" class="name">WWII</text></g>
+	<path class="edge green" d="M245 270H325" marker-end="url(#end-green)"/>
+	<path class="edge green" d="M245 381H285V295H325" marker-end="url(#end-green)"/>
+	<path class="edge green" d="M365 309V413" marker-start="url(#end-green)" marker-end="url(#end-green)"/>
+	<path class="edge yellow" d="M435 309V361" marker-start="url(#end-yellow)"/>
+	<path class="edge green" d="M435 361V413" marker-end="url(#end-green)"/>
+
+	<!-- IW7 and IW8 family -->
+	<g class="node"><rect x="545" y="253" width="150" height="56" rx="6"/><text x="620" y="277" class="code">IW7</text><text x="620" y="297" class="name">Infinite Warfare</text></g>
+	<g class="node"><rect x="765" y="253" width="150" height="56" rx="6"/><text x="840" y="277" class="code">IW8</text><text x="840" y="297" class="name">Modern Warfare 2019</text></g>
+	<g class="node"><rect x="985" y="253" width="150" height="56" rx="6"/><text x="1060" y="277" class="code">IW9</text><text x="1060" y="297" class="name">Modern Warfare II</text></g>
+	<g class="node"><rect x="715" y="143" width="130" height="56" rx="6"/><text x="780" y="167" class="code">S4</text><text x="780" y="187" class="name">Vanguard</text></g>
+	<g class="node"><rect x="855" y="143" width="130" height="56" rx="6"/><text x="920" y="167" class="code">T9</text><text x="920" y="187" class="name">Black Ops Cold War</text></g>
+	<g class="node"><rect x="765" y="413" width="150" height="56" rx="6"/><text x="840" y="437" class="code">IW8 1.20.4</text><text x="840" y="457" class="name">developer build</text></g>
+	<g class="node"><rect x="985" y="413" width="150" height="56" rx="6"/><text x="1060" y="437" class="code">JUP</text><text x="1060" y="457" class="name">Modern Warfare III</text></g>
+	<path class="edge green" d="M475 281H510" marker-start="url(#end-green)"/>
+	<path class="edge yellow" d="M510 281H545" marker-end="url(#end-yellow)"/>
+	<path class="edge yellow" d="M695 281H730" marker-start="url(#end-yellow)"/>
+	<path class="edge green" d="M730 281H765" marker-end="url(#end-green)"/>
+	<path class="edge yellow" d="M915 281H985" marker-end="url(#end-yellow)"/>
+	<path class="edge yellow" d="M780 199L815 253" marker-end="url(#end-yellow)"/>
+	<path class="edge red" d="M920 199L865 253" marker-end="url(#end-red)"/>
+	<g class="node"><rect x="545" y="413" width="150" height="56" rx="6"/><text x="620" y="437" class="code">T7</text><text x="620" y="457" class="name">Black Ops III</text></g>
+	<path class="edge yellow" d="M620 413V309" marker-end="url(#end-yellow)"/>
+	<path class="edge green" d="M840 309V413" marker-end="url(#end-green)"/>
+	<text x="848" y="365" class="label">backport</text>
+	<path class="edge red" d="M1060 309V413" marker-end="url(#end-red)"/>
+	<g class="node"><rect x="1205" y="333" width="150" height="56" rx="6"/><text x="1280" y="357" class="code">T10</text><text x="1280" y="377" class="name">Black Ops 6</text></g>
+	<path class="edge red" d="M1135 430L1215 389" marker-end="url(#end-red)"/>
+	<g class="node"><rect x="1205" y="443" width="150" height="56" rx="6"/><text x="1280" y="467" class="code">SAT</text><text x="1280" y="487" class="name">Black Ops 7</text></g>
+	<path class="edge red" d="M1280 389V443" marker-end="url(#end-red)"/>
+
+	<!-- native shader, techset and material conversion -->
+	<use href="#native" x="285" y="270"/>
+	<use href="#native" x="285" y="338"/>
+	<use href="#native" x="499" y="281"/>
+	<use href="#native" x="730" y="281"/>
+	<use href="#native" x="620" y="361"/>
+	<use href="#native" x="435" y="381"/>
+	<use href="#native" x="365" y="361"/>
+	<!-- legend -->
+	<path class="edge green" d="M20 425H60"/><text x="70" y="429" class="label">supported</text>
+	<path class="edge yellow" d="M20 450H60"/><text x="70" y="454" class="label">partial</text>
+	<path class="edge red" d="M20 475H60"/><text x="70" y="479" class="label">experimental</text>
+	<use href="#native" x="40" y="500"/><text x="70" y="504" class="label">native shader conversion</text>
+</svg>
