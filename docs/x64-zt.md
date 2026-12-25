@@ -18,10 +18,6 @@ You can [download the x64-zt pre-release from GitHub](https://github.com/auroram
 
 Each game has a codename for the studio and its game number. For example, Ghosts is **Iw6**, Infinity Ward's 6th game. **S1** (Sledgehammer's 1st game Advanced Warfare) and **H1** (Halfmoon's 1st game Modern Warfare Remastered) are the first games of their teams. Use the codename everywhere x64-zt asks for a game. (like `-game` or `--target`)
 
-:::warning
-The new x64-zt 2 has `IW3`, `IW4`, & `IW5` included. Joelrau/zonetool is no longer needed to port old generation Call of Duty games. Conversions like `H1` -> `S1` that used to work as experiments has been removed.
-:::
-
 #### Standalone modding support
 
 <details>
@@ -42,24 +38,35 @@ The new x64-zt 2 has `IW3`, `IW4`, & `IW5` included. Joelrau/zonetool is no long
 | **JUP** | ✅ | 🧪 | 🧪 | 🧪 |
 | **T9** | 🧪 | ❌ | ❌ | ❌ |
 | **S4** | ✅ | ✅ | ✅ | ⚠️ |
+| **T7** | ✅ | ⚠️ | ❌ | ❌ |
+| **T10** | ✅ | 🧪 | 🧪 | 🧪 |
+| **SAT** | ✅ | 🧪 | 🧪 | 🧪 |
 
-✅ works, ⚠️ partial, 🧪 experimental, ❌ no support. IW3 and IW5 are for dumping only. x64-zt cannot build zones for them.
+✅ works, ⚠️ partial, 🧪 experimental, ❌ no support. IW3 and IW5 are for dumping only. x64-zt cannot build zones for them. A T7 build can only relink assets that x64-zt dumped from T7 zones.
+
+| Codename | Game |
+| --- | --- |
+| **T7** | Black Ops III |
+| **T9** | Black Ops Cold War |
+| **T10** | Black Ops 6 |
+| **SAT** | Black Ops 7 |
 
 </details>
 
 #### Conversion map
 
-Each arrow is one `--target` port. Ports chain: port an IW7 map to IW8, build it, then port the IW8 zone to IW9. S1 → S2 works because S1 → H1 and H1 → S2 both work well. S1 → H2 is S1 → H1 → H2, a well studied pipeline with no known errors. Other chains can lose data that the source engine has.
+Each arrow is one `--target` port. Ports chain: port an IW7 map to IW8, build it, then port the IW8 zone to IW9. S1 → S2 and S1 → H2 go through H1. A chain can lose data that the source engine has.
 
-![Main conversion line: IW3 and IW5 to IW7, IW7 to IW8 to IW9 to JUP, plus the S4, T9 and IW8 1.20.4 backport branches](/img/conversion/conversion-main.svg)
-
-![Remastered conversions: IW6 and S1 to H1, H1 to H2, S2 and IW7](/img/conversion/conversion-remastered.svg)
+![x64-zt conversion graph: the x86 games, the remastered games, and the line from IW7 through IW8, IW9 and JUP to T10 and SAT](/img/conversion/conversion.svg)
 
 | Arrow | Status |
 | :-: | --- |
 | 🟩 | Supported |
 | 🟨 | Partial |
 | 🟥 | Experimental (dotted) |
+| ★ | Native shader conversion |
+
+A native shader conversion builds the target techsets and shaders from the source data. It does not borrow stock assets of the target game.
 
 See [Game conversion support](#game-conversion-support) for notes on each conversion.
 
@@ -328,17 +335,24 @@ Options change how x64-zt runs. Put them on the `zonetool.exe` command line, **b
 
 | Option | Use | Effect |
 | --- | --- | --- |
-| `-game <name>` | All | Selects the game: `iw3`, `iw5`, `iw6`, `s1`, `h1`, `h2`, `s2`, `iw7`, `iw8`, `iw9`, `jup`, `t9` or `s4` |
+| `-game <name>` | All | Selects the game: `iw3`, `iw5`, `iw6`, `s1`, `h1`, `h2`, `s2`, `iw7`, `iw8`, `iw9`, `jup`, `s4`, `t7`, `t9`, `t10` or `sat` |
 | `-path <folder>` | All | Selects the game folder, the folder that holds `zone/` |
 | `-target_path <folder>` | All | Selects the game folder of the `--target` game |
 | `-no_cache` | All | Ignores the build cache and writes every file again |
 | `-threads <n>` | All | Limits the number of worker threads |
 | `-dds` | Dump | Writes images as `.dds` files too |
 | `-dump_streamed_image` | Dump | Reads `imagefile*.pak` and writes the streamed images |
-| `-castdump` | Dump | Writes a `.cast` file next to each model and animation. IW6, S1, H1, H2, S2, IW7 and T9 |
+| `-castdump` | Dump | Writes a `.cast` file next to each model and animation. IW6, S1, H1, H2, S2, IW7, T9 and SAT (models only) |
 | `-lambert` | Dump | Converts IW8 materials to the stock IW7 lambert techsets with `--target iw7`. Without it, x64-zt uses the PBR techsets |
 | `-max_image_size <n>` | Dump | Limits images to `<n>` pixels on the longest side. IW7 → IW8 |
 | `-no_gpu` | Dump | Compresses BC6H and BC7 images on the CPU instead of the GPU. IW7 → IW8 |
+| `-dump_streamed_sound` | Dump | Reads `soundfile*.pak` and writes the streamed sounds. H1 only |
+| `-dump_shaders` | Dump | Writes the DXIL of each technique. JUP, T10 and SAT |
+| `-h1_map_name <name>` | Dump | Names the converted map. IW7 → H1 |
+| `-iw7_map_name <name>` | Dump | Names the converted map. T7 → IW7 |
+| `-map_script <file>` | Dump | Adds the events of a zombies map. T7 → IW7 |
+| `-convert_only <type>` | Dump | Converts only one asset group, for example `fx`. T7 → IW7 |
+| `-all_assets` | Dump | Converts every asset of a map zone, not only the ones the map uses. T7 → IW7 |
 | `-use_usermaps` | Build | Writes the zone to `usermaps/<zone>/` instead of `zone/` |
 | `-copy_to <folder>` | Build | Copies the built `.ff` and `.pak` files to this folder |
 | `-more_memory` | Build | Doubles the zone memory limit |
@@ -368,6 +382,9 @@ If you do not give `-game`, x64-zt selects the game in this order:
 | `cod23-cod.exe` | `jup` |
 | `BlackOpsColdWar.exe` | `t9` |
 | `Vanguard.exe` | `s4` |
+| `BlackOps3.exe` | `t7` |
+
+Black Ops 6 (`t10`) and Black Ops 7 (`sat`) are not detected from an exe. Select them with `-game`.
 
 If you do not give `-path`, x64-zt uses the folder in `zonetool.json`. If not, it uses the folder of `zonetool.exe` or the current folder when it has the game exe or a `zone/` folder, then the default Steam folder of the game.
 
@@ -418,19 +435,43 @@ When you run x64-zt from another folder, `dump/`, `zonetool/` and `zone_source/`
 
 The full table is in [Supported games](#supported-games). Notes on specific conversions:
 
-- The pipeline is built to do `IW3 → IW4 → IW5` or `IW4 → IW5`, as IW5 is an extremely studied source game that is proven to work *(but we plan to make this better in the future)*. `IW3 → IW7` uses this chain. `IW5 → IW7` is partial. `IW4 → IW7` is not offered on its own yet.
-- `IW3/IW4/IW5 → IW8` is possible as a chain by converting to IW7 first, then `IW7 → IW8`.
-- `IW3/IW4/IW5 → IW6/S1/H1/H2/S2` are not reimplemented in x64-zt yet. Until then, use the [old-gen map porting guide](map-porting-iw5).
-- H1 is the hub. `S1 → H2` and `S1 → S2` convert through H1 (`S1 → H1`, then `H1 → H2` or `H1 → S2`). These pairs are well studied, but a chain can lose data that the source engine has. A build of x64-zt needs H1 for these.
-- `IW6 → H1` and `H1 → S2` convert techsets and shaders natively.
+**Old generation (x86) sources**
+
+- `IW3/IW4/IW5 → IW6` and `IW3/IW4/IW5 → H1` are supported. The pipeline converts `IW3 → IW4 → IW5` first, because IW5 is an extremely studied source game.
+- `IW3/IW4/IW5 → IW7` is partial.
+- `IW3/IW4/IW5 → IW8` is possible as a chain: convert to IW7 first, then `IW7 → IW8`.
+
+**Remastered games**
+
+- H1 is the hub. `S1 → H2` and `S1 → S2` convert through H1 (`S1 → H1`, then `H1 → H2` or `H1 → S2`). A build of x64-zt needs H1 for these.
+- `S1 → H1`, `IW6 → H1`, `H1 → H2`, `H2 → H1`, `H1 → S2` and `IW7 → H1` convert techsets and shaders natively.
+- `S2 → H1` and `H1 → IW7` are partial.
 - `H1 → S1` is left out due to backporting issues, and may be added again in the future. The legacy code on `main` contains it.
-- `IW7 → H1` converts images, materials and models only.
-- `IW7 → IW8` is experimental. Attachments and muzzle effects are not converted yet. See [Weapon Porting (IW7 → IW8)](iw7-to-iw8-weapon).
-- `IW8 → IW7` is experimental for backporting *([read issue #317](https://github.com/auroramod/x64-zt/issues/317))*. It converts world geometry, collision, static models, models, materials, images and the vision file. Some materials, models and effects are still dropped. Add `-lambert` to use the stock IW7 lambert techsets instead of the PBR techsets.
-- `IW8 → IW9` is partial, and `IW9 → JUP` is experimental. `IW7 → IW9`, `IW7 → JUP` and `IW8 → JUP` run as chains through the games in between.
-- `IW8 1.64+ → IW8 1.20` is a backport to the 1.20.4 developer build. It works well on maps, but it is experimental. See [Backport IW8 1.64+ to 1.20](iw8-backport).
-- `S4 → IW8` is partial. S4 (Vanguard) can also dump and build its own zones.
-- T9 (Black Ops Cold War) support is experimental. `T9 → T9` and `T9 → IW8` give broken or incorrect outputs.
+
+**Newer games**
+
+- `IW7 → IW8` is supported with native shaders. Weapon porting is still experimental. See [Weapon Porting (IW7 → IW8)](iw7-to-iw8-weapon).
+- `IW8 → IW7` is partial. It converts world geometry, collision, static models, models, materials, images and the vision file. Some materials, models and effects are still dropped. Add `-lambert` to use the stock IW7 lambert techsets instead of the PBR techsets.
+- `T7 → IW7` is partial. It converts maps, including zombies maps.
+- `IW8 1.64+ → IW8 1.20` is a backport to the 1.20.4 developer build. It works well on maps. See [Backport IW8 1.64+ to 1.20](iw8-backport).
+- `S4 → IW8` and `IW8 → IW9` are partial.
+- `IW9 → JUP`, `JUP → T10` and `T10 → SAT` are experimental. `IW7 → IW9`, `IW7 → JUP` and `IW8 → JUP` run as chains through the games in between.
+- `T9 → IW8` is experimental and gives broken or incorrect output.
+
+## Known issues and TODOs
+
+Open work that is tracked on GitHub. For the newest list, see [x64-zt issues](https://github.com/auroramod/x64-zt/issues).
+
+| Issue | Work | Notes |
+| --- | --- | --- |
+| [#341](https://github.com/auroramod/x64-zt/issues/341) | T7 → H1 weapons | x64-zt cannot dump T7 weapons yet |
+| [#340](https://github.com/auroramod/x64-zt/issues/340) | IW7 → H1 weapons | The weapon definition conversion is not finished |
+| [#338](https://github.com/auroramod/x64-zt/issues/338) | T7 → IW7 → H1 maps | A Black Ops III map that loads and plays in H1 |
+| [#337](https://github.com/auroramod/x64-zt/issues/337) | JUP → IW8 backport | Not started |
+| [#321](https://github.com/auroramod/x64-zt/issues/321) | S4 ↔ IW8 weapon definitions | Help wanted |
+| [#319](https://github.com/auroramod/x64-zt/issues/319) | IW8 → S4 | Help wanted |
+| [#318](https://github.com/auroramod/x64-zt/issues/318) | T9 → IW8 | Bad materials, missing models and scripts, wrong lighting, collision problems |
+| [#317](https://github.com/auroramod/x64-zt/issues/317) | IW8 → IW7 | Shaders, vision and visibility data need more work |
 
 ## Asset listings
 
