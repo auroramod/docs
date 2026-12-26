@@ -232,6 +232,8 @@ A listing shows which zone holds each asset. **Find asset** in the GUI uses thes
 [IW8 1.67](/assets/listing/iw8_167_asset_listing.zip) ·
 [IW9](/assets/listing/iw9_asset_listing.zip) ·
 [JUP](/assets/listing/jup_asset_listing.zip) ·
+[T10](/assets/listing/t10_asset_listing.zip) ·
+[SAT](/assets/listing/sat_asset_listing.zip) ·
 [S4](/assets/listing/s4_asset_listing.zip)
 
 ## Build from source
